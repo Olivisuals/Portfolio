@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sport — Oli Visuals</title>
+    
+    <!-- Font Artistici -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #080808;
+            --text-main: #ffffff;
+            --text-muted: #7a7a7a;
+            --font-art: 'Syne', sans-serif;
+            --font-clean: 'Outfit', sans-serif;
+            --accent-red: #880000;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: var(--text-main);
+            overflow-x: hidden;
+            font-family: var(--font-clean);
+            background-color: transparent; 
+        }
+
+        /* --- SFONDO GRADIENTE E OVERLAYS (Mantenuti dall'originale) --- */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: linear-gradient(125deg, #050000 0%, var(--accent-red) 40%, #1a0000 60%, #050000 100%);
+            background-size: 300% 300%;
+            animation: redGradientLoop 8s ease-in-out infinite;
+        }
+
+        @keyframes redGradientLoop {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .top-fade-overlay, .bottom-fade-overlay {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .top-fade-overlay {
+            top: 0;
+            height: 25vh;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, transparent 100%);
+            backdrop-filter: blur(20px);
+            -webkit-mask-image: linear-gradient(to bottom, black 15%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 15%, transparent 100%);
+        }
+
+        .bottom-fade-overlay {
+            bottom: 0;
+            height: 35vh;
+            background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 100%);
+            backdrop-filter: blur(25px);
+            -webkit-mask-image: linear-gradient(to top, black 15%, transparent 100%);
+            mask-image: linear-gradient(to top, black 15%, transparent 100%);
+        }
+
+        /* --- NAVIGAZIONE CON FRECCIA INDIETRO --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.5rem 4rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            gap: 15px; /* Spazio tra freccia e testo */
+        }
+
+        .back-button {
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .back-button:hover {
+            transform: translateX(-5px); /* Animazione fluida al passaggio del mouse */
+        }
+
+        .logo-text { 
+            font-family: var(--font-art);
+            font-weight: 800; 
+            font-size: 1.4rem; 
+            letter-spacing: -1px;
+            text-transform: lowercase;
+        }
+
+        .nav-center-text {
+            font-family: var(--font-clean); 
+            font-size: 0.9rem; 
+            font-weight: 300; 
+            letter-spacing: 6px; 
+            text-transform: uppercase; 
+            color: var(--text-main); 
+            opacity: 0.5; 
+            flex: 1;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+            transition: opacity 0.4s ease;
+            cursor: default;
+        }
+
+        .nav-center-text:hover {
+            opacity: 1;
+        }
+
+        .logo-img-container {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .logo-img {
+            height: 65px; 
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+            transition: transform 0.4s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- TITOLO PAGINA E GRIGLIA VIDEO --- */
+        .page-header {
+            padding: 20vh 4rem 5vh 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page-title {
+            font-family: var(--font-art);
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 800;
+            line-height: 0.85;
+            letter-spacing: -3px;
+            text-transform: lowercase;
+            margin: 0;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 0 4rem 20vh 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .video-card {
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .video-placeholder-text {
+            font-family: var(--font-clean);
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 1.5rem 2rem; }
+            .nav-center-text { display: none; } 
+            .page-header { padding: 15vh 2rem 5vh 2rem; }
+            .video-grid { padding: 0 2rem 15vh 2rem; grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="animated-bg"></div>
+
+    <div class="top-fade-overlay"></div>
+    <div class="bottom-fade-overlay"></div>
+
+    <nav>
+        <div class="nav-left">
+            <!-- Freccia indietro in SVG -->
+            <a href="portfolio.html" class="back-button">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+            <div class="logo-text">oli visuals</div>
+        </div>
+        
+        <div class="nav-center-text">Sport Portfolio</div> <!-- Testo dinamico -->
+        
+        <div class="logo-img-container">
+            <img src="C:\Users\Lu\Videos\Oli\firma\PNG\OLI - WHITE.png" alt="Oli Visuals Logo" class="logo-img">
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1 class="page-title">cinema</h1>
+    </header>
+
+    <section class="video-grid">
+        <!-- Sostituisci questi div con i tag <iframe> di YouTube/Vimeo o tag <video> -->
+        <div class="video-card">
+            <span class="video-placeholder-text">Video 01</span>
+        </div>
+        <div class="video-card">
+            <span class="video-placeholder-text">Video 02</span>
+        </div>
+        <div class="video-card">
+            <span class="video-placeholder-text">Video 03</span>
+        </div>
+        <div class="video-card">
+            <span class="video-placeholder-text">Video 04</span>
+        </div>
+    </section>
+
+</body>
+</html>

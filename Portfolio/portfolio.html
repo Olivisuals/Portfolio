@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oli Visuals — Audiovisual Portfolio</title>
+    
+    <!-- Font Artistici: Syne (Titoli), Outfit (Dettagli puliti e stampatello) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #080808;
+            --text-main: #ffffff;
+            --text-muted: #7a7a7a;
+            --font-art: 'Syne', sans-serif;
+            --font-clean: 'Outfit', sans-serif;
+            --accent-red: #880000;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: var(--text-main);
+            overflow-x: hidden;
+            font-family: var(--font-clean);
+            background-color: transparent; 
+        }
+
+        /* --- SFONDO GRADIENTE ROSSO SATURO ANIMATO --- */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: linear-gradient(125deg, #050000 0%, var(--accent-red) 40%, #1a0000 60%, #050000 100%);
+            background-size: 300% 300%;
+            animation: redGradientLoop 8s ease-in-out infinite;
+        }
+
+        @keyframes redGradientLoop {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- OVERLAYS EFFETTO VETRO (GLASSMORPHISM) --- */
+        .top-fade-overlay, .bottom-fade-overlay {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .top-fade-overlay {
+            top: 0;
+            height: 25vh;
+            /* Trasparenza leggerissima e blur forte */
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, transparent 100%);
+            backdrop-filter: blur(20px);
+            -webkit-mask-image: linear-gradient(to bottom, black 15%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 15%, transparent 100%);
+        }
+
+        .bottom-fade-overlay {
+            bottom: 0;
+            height: 35vh;
+            /* Trasparenza leggerissima e blur forte per l'effetto vetro */
+            background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 100%);
+            backdrop-filter: blur(25px);
+            -webkit-mask-image: linear-gradient(to top, black 15%, transparent 100%);
+            mask-image: linear-gradient(to top, black 15%, transparent 100%);
+        }
+
+        /* --- NAVIGAZIONE --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.5rem 4rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+        
+        .logo-text { 
+            font-family: var(--font-art);
+            font-weight: 800; 
+            font-size: 1.4rem; 
+            letter-spacing: -1px;
+            text-transform: lowercase;
+            flex: 1;
+        }
+
+        .nav-center-text {
+            font-family: var(--font-clean); 
+            font-size: 0.9rem; 
+            font-weight: 300; 
+            letter-spacing: 6px; 
+            text-transform: uppercase; 
+            color: var(--text-main); 
+            opacity: 0.5; 
+            flex: 1;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5); 
+            transition: opacity 0.4s ease;
+            cursor: default;
+        }
+
+        .nav-center-text:hover {
+            opacity: 1;
+        }
+
+        .logo-img-container {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .logo-img {
+            height: 65px; 
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+            transition: transform 0.4s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 4rem;
+        }
+
+        .reveal-text {
+            font-family: var(--font-art);
+            font-size: clamp(3.5rem, 9vw, 8rem);
+            font-weight: 800;
+            line-height: 0.85;
+            letter-spacing: -5px;
+            text-transform: lowercase;
+        }
+
+        /* --- PORTFOLIO LIST --- */
+        .portfolio-list {
+            display: flex;
+            flex-direction: column; 
+            align-items: center; 
+            gap: 2rem; 
+            padding: 5vh 4rem 40vh 4rem;
+        }
+
+        .category-item {
+            text-decoration: none;
+            padding: 10px 20px; 
+        }
+
+        .category-title {
+            font-family: var(--font-art);
+            font-size: clamp(2rem, 5vw, 3.5rem); 
+            font-weight: 700;
+            color: var(--text-main);
+            text-transform: lowercase;
+            letter-spacing: -2px;
+            opacity: 0.4; 
+            margin: 0;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3); 
+        }
+
+        .category-item:hover .category-title {
+            transform: scale(1.15);
+            opacity: 1; 
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-list { 
+                gap: 1.5rem;
+                padding: 0 1.5rem 30vh 1.5rem;
+            }
+            nav { padding: 1.5rem 2rem; }
+            .nav-center-text { display: none; } 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="animated-bg"></div>
+
+    <div class="top-fade-overlay"></div>
+    <div class="bottom-fade-overlay"></div>
+
+    <nav>
+        <div class="logo-text">oli visuals</div>
+        <div class="nav-center-text">Portfolio</div>
+        <div class="logo-img-container">
+            <img src="C:\Users\Lu\Videos\Oli\firma\PNG\OLI - WHITE.png" alt="Oli Visuals Logo" class="logo-img">
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 class="reveal-text">Creative<br>videomaker.</h1>
+    </section>
+
+    <section class="portfolio-list">
+        <a href="sport.html" class="category-item">
+            <h3 class="category-title">sport</h3>
+        </a>
+        <a href="club.html" class="category-item">
+            <h3 class="category-title">club</h3>
+        </a>
+        <a href="music.html" class="category-item">
+            <h3 class="category-title">music</h3>
+        </a>
+        <a href="cinema.html" class="category-item">
+            <h3 class="category-title">cinema</h3>
+        </a>
+    </section>
+
+</body>
+</html>
